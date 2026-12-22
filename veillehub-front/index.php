@@ -1,3 +1,10 @@
+<?php
+require __DIR__ ."/config/database.php";
+$nombre_apprenant=$pdo->query('select count(*) from apprenants ')->fetchColumn();
+$nombre_sujets=$pdo->query('select count(*) from sujets')->fetchColumn();
+$nombre_presentation=$pdo->query('select count(*) from presentation')->fetchColumn();
+$note_moyenne=$pdo->query('select avg(note) from presentation')->fetchColumn();
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,10 +19,10 @@
     <div class="topbar-inner">
         <a class="brand" href="index.html">Veille<span>Hub</span></a>
         <nav class="nav">
-            <a href="index.php">Statistiques</a>
-            <a href="sujets/index.php">Sujets</a>
-            <a href="apprenants/index.php">Apprenants</a>
-            <a href="presentations/index.php">Présentations</a>
+            <a href="/index.php">Statistiques</a>
+            <a href="/sujets/index.php">Sujets</a>
+            <a href="/apprenants/index.php">Apprenants</a>
+            <a href="/presentations/index.php">Présentations</a>
         </nav>
     </div>
 </header>
@@ -31,19 +38,19 @@
 <!-- Chiffres clés -->
 <section class="kpis">
     <div class="kpi">
-        <div class="kpi-value">18</div>
+        <div class="kpi-value"><?= $nombre_apprenant ?></div>
         <div class="kpi-label">Apprenants</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value">12</div>
+        <div class="kpi-value"><?= $nombre_sujets ?></div>
         <div class="kpi-label">Sujets de veille</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value">25</div>
+        <div class="kpi-value"><?= $nombre_presentation ?></div>
         <div class="kpi-label">Présentations</div>
     </div>
     <div class="kpi">
-        <div class="kpi-value">14.3</div>
+        <div class="kpi-value"><?= $note_moyenne ?></div>
         <div class="kpi-label">Note moyenne / 20</div>
     </div>
 </section>

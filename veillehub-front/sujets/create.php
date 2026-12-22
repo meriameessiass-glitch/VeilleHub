@@ -1,3 +1,8 @@
+<?php
+require __DIR__."/config/database.php";
+$sujets=pdo->query('select *from sujets')->fitchall();
+echo $sujets
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

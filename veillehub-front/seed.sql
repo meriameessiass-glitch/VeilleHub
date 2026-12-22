@@ -1,8 +1,9 @@
+USE veillehub;
 INSERT INTO formateur ( Nom , Email) VALUES ('SOUFAINE BOUSHABA' , 'soufaine@gmail.com'),
 ('abdeladim abid', 'abid@gmail.com'),
 ('achref bo' , 'achref@gmail.com');
 
-INSERT INTO sujets (Titre, catégorie, difficulté, Description, formateur_id)
+INSERT INTO sujets (Titre, categorie, difficulte, Description, formateur_id)
 VALUES
 ('HTML et CSS', 'front', '1', 'Introduction aux bases de HTML et CSS', 1),
 
