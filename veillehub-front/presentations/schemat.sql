@@ -5,15 +5,19 @@ create table formateur(
   Nom varchar(100) not null,
   Email varchar(150) not null unique
 );
+
 CREATE Table sujets (
   id INT AUTO_INCREMENT primary key,
   Titre varchar(150) ,
   catégorie enum('front', 'back', 'bdd', 'outils','soft_skills'),
+  dificulté enum('1','2','3'),
   Description text,
   date_creation date default (current_date),
   formateur_id int not null,
   Foreign Key (formateur_id) REFERENCES formateur(id) 
 );
+ALTER table sujets 
+add difficulté ENUM('1','2','3');
 create Table apprenants (
   id int AUTO_INCREMENT primary key,
   Nom varchar(150),
