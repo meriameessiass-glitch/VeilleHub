@@ -43,3 +43,5 @@ add Foreign Key (sujet_id) REFERENCES sujets(id) on delete RESTRICT;
 show CREATE Table presentation;
 
 
+
+
