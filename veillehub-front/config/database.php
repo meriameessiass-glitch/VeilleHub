@@ -9,7 +9,7 @@ try{
     ]
  );
  }
- catch(PDOExptoin $e){
-    die('Connexion à la base impossible. Le conteneur est-il lancé ?');
+ catch(PDOException $e){
+    die('Connexion à la base impossible. Le conteneur est-il lancé ?'.$e);
 
  }

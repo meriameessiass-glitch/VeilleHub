@@ -1,7 +1,7 @@
 <?php
 require __DIR__."/config/database.php";
 $sujets=pdo->query('select *from sujets')->fitchall();
-echo $sujets
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -29,7 +29,7 @@ echo $sujets
 <div class="page-head">
     <div>
         <h1>Ajouter un sujet</h1>
-        <p class="subtitle">Un nouveau sujet de veille pour la classe.</p>
+        <p class="subtitle"></p>
     </div>
     <a class="btn btn-light" href="../sujets/index.php">← Retour à la liste</a>
 </div>
@@ -45,8 +45,9 @@ echo $sujets
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>
+
         <div>
-            <label for="titre">Titre</label>
+            <label for="titre"><?=sujet["Titre"]?></label>
             <input type="text" id="titre" name="titre" value="" placeholder="Ex. Docker pour les débutants">
         </div>
 
@@ -91,6 +92,7 @@ echo $sujets
             <button class="btn" type="submit">Enregistrer</button>
             <a class="btn btn-light" href="../sujets/index.php">Annuler</a>
         </div>
+       
     </form>
 </section>
 
