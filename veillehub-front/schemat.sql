@@ -26,7 +26,9 @@ create Table apprenants (
   Email VARCHAR(150) not null unique,
   classe varchar(100) default 'A1'
 );
-CREATE Table presentation (
+
+
+ CREATE Table presentation (
   id int AUTO_INCREMENT primary key,
   apprenant_id int not null ,
   sujet_id int not null,
@@ -36,7 +38,8 @@ CREATE Table presentation (
   Foreign Key (apprenant_id) REFERENCES apprenants(id) ON DELETE CASCADE,
   Foreign Key (sujet_id) REFERENCES sujets(id)  
 );
-
-
+ALTER table presentation
+add Foreign Key (sujet_id) REFERENCES sujets(id) on delete RESTRICT;
+show CREATE Table presentation;
 
 

@@ -1,7 +1,35 @@
 <?php
-require __DIR__."/config/database.php";
-$sujets=pdo->query('select *from sujets')->fitchall();
-
+require __DIR__."/../config/database.php";
+$formateurs=$pdo->query("select * from formateur")->fetchAll();
+// var_dump($c);
+$erreur=[];
+if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['titre'])){
+    // var_dump($_POST);
+    $titre=trim($_POST['titre'])??"";
+    $categorie=$_POST['categorie'];
+    $difficulte=$_POST['difficulte'];
+    $formateur=$_POST['formateur_id'];
+    $description=$_POST['description'];
+    
+    if($titre===""){
+        $erreur[]='le titre est obligatoire';
+    }if($description===''){
+        $erreur[]='entre rune description valide';
+    }if($categorie===''){
+        $erreur[]="Tu n'a pas choisir un categorie";
+    }if($formateur===''){
+         $erreur[]="Tu n'a pas choisir un formateur.";
+    }if($difficulte==''){
+        $erreur[]="Tu n'a pas donne pas le niveau de difficulté de sujet";
+    }
+    if(count($erreur)==0){
+        $pdo->exec("INSERT into  sujets  (Titre,categorie,difficulte,formateur_id,Description) values('$titre','$categorie',$difficulte,$formateur,'$description') ");
+        $test=$pdo->query("select *from sujets where Titre='$titre'")->fetch();
+        var_dump($test);
+        header('Location: index.php?message=add');
+        exit;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -35,19 +63,24 @@ $sujets=pdo->query('select *from sujets')->fitchall();
 </div>
 
 <!-- Message d'erreur -->
+<?php if(count($erreur)!=0):?>
 <div class="alert alert-error">
     Merci de corriger les erreurs suivantes :
     <ul>
-        <li>Le titre est obligatoire.</li>
+           <?php foreach($erreur as $err):?>
+           <li><?=$err?></li>
+           <?php endforeach ?>
     </ul>
+
 </div>
+<?php endif;?>
 
 <!-- Formulaire -->
 <section class="card">
     <form class="form" method="post" action="" novalidate>
 
         <div>
-            <label for="titre"><?=sujet["Titre"]?></label>
+            <label for="titre"></label>
             <input type="text" id="titre" name="titre" value="" placeholder="Ex. Docker pour les débutants">
         </div>
 
@@ -77,9 +110,11 @@ $sujets=pdo->query('select *from sujets')->fitchall();
         <div>
             <label for="formateur_id">Proposé par</label>
             <select id="formateur_id" name="formateur_id">
-                <option value="">— Choisir un formateur —</option>
-                <option value="1">Karim Alaoui</option>
-                <option value="2">Nadia Chraibi</option>
+                 <?php foreach ($formateurs as $formateur): ?>
+                    <option value="<?= $formateur['id']?>" >
+                        <?=  $formateur['Nom'] ?>
+                    </option>
+                <?php endforeach; ?>
             </select>
         </div>
 

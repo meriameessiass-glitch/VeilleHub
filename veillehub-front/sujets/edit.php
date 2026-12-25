@@ -1,7 +1,7 @@
 <?php 
 require __DIR__.'/../config/database.php';
 $id = (int) $_POST['id']; 
-$sujet=$pdo->query("select formateur.Nom , formateur_id ,sujets.*from formateur inner join sujets on formateur.id=sujets.formateur_id where sujets.id=$id")->fetch();
+$sujet=$pdo->query("select formateur.Nom , formateur_id ,sujets.*from formateur inner join sujets on formateur.id=sujets.formateur_id where sujets.id=$id")->fetchAll();
 
 $formateur_id = $sujet['formateur_id'];
 // var_dump($sujet);

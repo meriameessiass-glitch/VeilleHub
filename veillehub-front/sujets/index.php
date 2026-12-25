@@ -1,8 +1,8 @@
 <?php
 require __DIR__ ."/../config/database.php";
 $sujets=$pdo->query('select sujets.Titre ,sujets.id, sujets.difficulte , sujets.categorie ,formateur.Nom from sujets inner join formateur on formateur.id=sujets.formateur_id')->fetchAll();
-$message=$_GET['message'];
-var_dump($message);
+$message=$_GET['message']??'';
+// var_dump($message);
 
 ?>
 <!DOCTYPE html>
@@ -36,12 +36,16 @@ var_dump($message);
     <a class="btn" href="../sujets/create.php">+ Ajouter un sujet</a>
 </div>
 
-<?php if($message=='ajout'):?>
+<?php if($message=='add'):?>
     <div class="alert alert-success">Le sujet a bien été enregistré.</div>
-<?php elseif($message=='supp'):?>
+<?php elseif($message=='errsup'):?>
     <div class="alert alert-error">Ce sujet a déjà été présenté : il ne peut pas être supprimé.</div>
+<?php elseif($message=='sup'):?>
+    <div class="alert alert-success">le sujet est supprimé avec succé .</div>
 <?php elseif($message=='edit'): ?>
     <div class="alert alert-success">Le sujet a bien été Modifié.</div>
+<?php elseif($message):?>
+    <div class="alert alert-success"hidden>Le sujet a bien été Modifié.</div>
 <?php endif; ?>
 
 <!-- Tableau des sujets -->
@@ -71,10 +75,10 @@ var_dump($message);
 
                     <form method="post" action="edit.php">
                         <input type="hidden" name="id" value="<?=$sujet['id']?>">
-                        <button class="btn btn-danger btn-sm" type="submit">Modifier</button>
+                        <button class="btn btn-light btn-sm" type="submit">Modifier</button>
                     </form>
                     <form method="post" action="delete.php">
-                        <input type="hidden" name="id" value="1">
+                        <input type="hidden" name="id" value="<?=$sujet['id']?>">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
                     </form>
                 </td>
